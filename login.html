@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+
+<meta charset="UTF-8">
+<title>حجز الباقات و الخدمات</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+
+.login-container{
+
+width:420px;
+margin:80px auto;
+background:white;
+padding:35px;
+border-radius:12px;
+box-shadow:0 5px 20px rgba(0,0,0,0.3);
+
+}
+
+.login-container input,
+.login-container select{
+
+width:90%;
+padding:12px;
+margin:10px;
+border-radius:6px;
+border:1px solid #ccc;
+
+}
+
+.login-container button{
+
+padding:12px 25px;
+background:#4CAF50;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+
+}
+
+.login-container button:hover{
+
+background:#2e7d32;
+
+}
+
+#successMessage{
+
+margin-top:20px;
+font-size:18px;
+color:green;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>حجز الباقات و الخدمات</h1>
+
+</header>
+
+<nav>
+
+<a href="index.html">الرئيسية</a>
+<a href="about-us.html">من نحن</a>
+<a href="services.html">الخدمات</a>
+<a href="pricing.html">الأسعار</a>
+<a href="contact.html">تواصل معنا</a>
+
+</nav>
+
+<div class="login-container">
+
+<h2 id="title">تسجيل الدخول</h2>
+
+<div id="loginForm">
+<input type="email" placeholder="البريد الإلكتروني">
+<input type="password" placeholder="كلمة المرور">
+<button onclick="showBooking()">تسجيل الدخول</button>
+</div>
+
+
+<div id="bookingForm" style="display:none">
+
+<select id="packageType" onchange="showOptions()">
+<option value="">اختر نوع الباقة</option>
+<option value="monthly">الباقة الشهرية</option>
+<option value="daily">الباقة اليومية</option>
+
+</select>
+
+
+<select id="monthlyOptions" style="display:none">
+
+<option value="">اختر مدة الاشتراك</option>
+
+<option value="month">شهر</option>
+
+<option value="3months">3 أشهر</option>
+
+<option value="year">سنة كاملة</option>
+
+</select>
+
+
+<select id="dailyOptions" style="display:none">
+
+<option value="">اختر نوع الخدمة</option>
+
+<option value="hotel">الإقامة في الفندق</option>
+
+<option value="training">تدريب الكلاب</option>
+
+<option value="care">الرعاية اليومية</option>
+
+</select>
+
+
+<button onclick="confirmBooking()">تأكيد الحجز</button>
+
+</div>
+
+
+<div id="successMessage"></div>
+
+<div id="contactButton" style="display:none">
+
+<a href="contact.html" class="services-btn">
+الانتقال إلى صفحة التواصل معنا
+</a>
+
+</div>
+
+</div>
+
+
+<script>
+
+function showBooking(){
+document.getElementById("loginForm").style.display="none";
+document.getElementById("title").innerText="اختر نوع الحجز";
+document.getElementById("bookingForm").style.display="block";
+}
+
+
+function showOptions(){
+let type=document.getElementById("packageType").value;
+let monthly=document.getElementById("monthlyOptions");
+let daily=document.getElementById("dailyOptions");
+if(type==="monthly"){
+monthly.style.display="block";
+daily.style.display="none";
+}
+else if(type==="daily"){
+daily.style.display="block";
+monthly.style.display="none";
+}
+}
+
+
+function confirmBooking(){
+
+let type=document.getElementById("packageType").value;
+let monthly=document.getElementById("monthlyOptions").value;
+let daily=document.getElementById("dailyOptions").value;
+if(type===""){
+alert("الرجاء اختيار نوع الحجز");
+return;
+}
+if(type==="monthly" && monthly===""){
+alert("الرجاء اختيار مدة الاشتراك");
+return;
+}
+if(type==="daily" && daily===""){
+alert("الرجاء اختيار نوع الخدمة");
+return;
+}
+document.getElementById("successMessage").innerText=
+"تم الحجز بنجاح  شكراً لاستخدامك موقع Loving Homes";
+document.getElementById("contactButton").style.display="block";
+}
+</script>
+</body>
+</html>

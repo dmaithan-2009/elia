@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+
+<meta charset="UTF-8">
+<title>تواصل معنا</title>
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<header>
+
+<h1>تواصل معنا</h1>
+
+<p class="subtitle">
+يمكنك التواصل معنا لحجز مكان لكلبك أو للاستفسار عن خدماتنا
+</p>
+
+</header>
+
+<nav>
+<a href="index.html">الرئيسية</a>
+<a href="about-us.html">من نحن</a>
+<a href="services.html">الخدمات</a>
+<a href="pricing.html">الأسعار</a>
+<a href="contact.html">تواصل معنا</a>
+</nav>
+
+
+<section class="contact-container">
+
+<h2>نموذج التواصل</h2>
+
+<form id="contactForm" onsubmit="showMessage(event)">
+
+<input 
+type="text" 
+placeholder="الاسم الكامل"
+pattern="[A-Za-z\u0600-\u06FF ]+" 
+title="الرجاء إدخال حروف فقط"
+required>
+
+<input 
+type="email" 
+placeholder="البريد الإلكتروني"
+required>
+
+<input 
+type="text"
+placeholder="اسم الكلب">
+
+<textarea 
+placeholder="اكتب تعليقك عن الموقع وهل استفدت من الموقع أم لا"
+required></textarea>
+
+<button type="submit">إرسال</button>
+
+</form>
+
+<p id="thankMessage" class="thank-message"></p>
+</section>
+<script>
+
+function showMessage(event){
+event.preventDefault();
+document.getElementById("thankMessage").innerText =
+"شكراً لإرسال رسالتك. يسعدنا تواصلك معنا وسنقوم بالرد عليك قريباً.";
+document.getElementById("contactForm").reset();
+}
+</script>
+</body>
+</html>
